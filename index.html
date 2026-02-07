@@ -230,6 +230,7 @@
         .question-card:nth-child(5) { animation-delay: 0.5s; }
         .question-card:nth-child(6) { animation-delay: 0.6s; }
         .question-card:nth-child(7) { animation-delay: 0.7s; }
+        .question-card:nth-child(8) { animation-delay: 0.8s; }
 
         /* Responsive */
         @media (max-width: 480px) {
@@ -351,6 +352,18 @@
                     </div>
                 </div>
 
+                <!-- Question 8 -->
+                <div class="question-card">
+                    <span class="question-number">ข้อที่ 8</span>
+                    <p class="question-text">คุณอยู่ในช่วงเวลาที่พร้อมเทรด จริงๆหรอ?</p>
+                    <div class="options-grid">
+                        <button type="button" class="option-btn" data-question="8" data-score="5">ใช่...พร้อมแล้ว...ตอนนี้ว่างๆ ชิวๆ ไม่มีงานอะไรมาแทรก</button>
+                        <button type="button" class="option-btn" data-question="8" data-score="-20">ใช่...พร้อมแป๊บนึง...เดี๋ยวต้องทำงานต่อ</button>
+                        <button type="button" class="option-btn" data-question="8" data-score="-20">ใช่...เปิดกราฟดูบ่อยๆแล้ว แต่มีอย่างอื่นต้องทำไปด้วย</button>
+                        <button type="button" class="option-btn" data-question="8" data-score="-20">ไม่ค่อยพร้อม...ไม่มั่นใจ</button>
+                    </div>
+                </div>
+
                 <button type="submit" class="submit-btn" id="submitBtn">ดูผลลัพธ์</button>
             </form>
         </div>
@@ -361,7 +374,7 @@
                 <h1 style="font-size: 1.8rem; margin-bottom: 20px;">📊 ผลลัพธ์ Trading Checklist</h1>
                 <p class="score-label">คะแนนรวม</p>
                 <div class="score-display" id="scoreDisplay">0</div>
-                <p class="score-label">จาก 35 คะแนน</p>
+                <p class="score-label">จาก 40 คะแนน</p>
                 <div class="message-box" id="messageBox"></div>
                 <button type="button" class="reset-btn" id="resetBtn">🔄 เริ่มทำแบบทดสอบใหม่</button>
             </div>
@@ -370,7 +383,7 @@
 
     <script>
         const answers = {};
-        const totalQuestions = 7;
+        const totalQuestions = 8;
 
         // Handle option selection
         document.querySelectorAll('.option-btn').forEach(btn => {
@@ -426,7 +439,7 @@
             const messageBox = document.getElementById('messageBox');
             messageBox.className = 'message-box';
 
-            if (score < 25) {
+            if (score < 30) {
                 messageBox.classList.add('message-danger');
                 messageBox.innerHTML = '🛑 <strong>ตอนนี้สภาวะจิตใจและร่างกายของคุณยังไม่พร้อมสำหรับการเทรด</strong><br><br>หยุดเดี๋ยวนี้!!! ปิดจอ หายใจเข้า-ออก ลึกๆ';
             } else {
